@@ -20,7 +20,10 @@ Most "who should I meet?" questions are really graph questions: who shares my sk
 | **Approach** | A Python CLI validates and loads the CSVs, writes nodes and relationships to Neo4j and matching documents to MongoDB, and runs path and recommendation queries across both. |
 | **Queries** | Get all entities of a type, look up one entity, recommend people to meet, and find trusted colleagues. |
 | **Stack** | Python, Plumbum (Unix-style CLI), Neo4j over Bolt, MongoDB |
-| **Context** | Built in March 2019 for a Big Data seminar at Hunter College. The data in `mock-data/` is made up. |
+| **Context** | Built in March 2019 for the Big Data seminar at Hunter College, taught by Professor Lei Xie. The data in `mock-data/` is made up. |
+
+## How this repo was made
+I built this in March 2019 for the Big Data seminar at Hunter College, taught by Professor Lei Xie, and the code is unchanged since. I wrote this README together with Claude in 2026.
 
 ## Data model
 ![Data model](data_model_collaborator.png)
@@ -72,9 +75,6 @@ how_to_use.md           # full command and data-format guide
 - Replace the 1–10 distance scale with real distances.
 - Add a layer that turns raw social media exports into the CSVs the loader expects.
 - Add descriptive statistics and text analysis of each person's profile.
-
-## How this repo was made
-The code is unchanged from 2019. I wrote this README together with Claude in 2026.
 
 ---
 <sub>Built by <b>Shane Lester</b>, data analytics director building AI products for pricing, billing and data quality. <a href="https://www.linkedin.com/in/shane-l">LinkedIn</a> · <a href="https://github.com/Shane-Lester100">GitHub</a></sub>
