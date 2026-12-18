@@ -73,6 +73,9 @@ how_to_use.md           # full command and data-format guide
 - Add a layer that turns raw social media exports into the CSVs the loader expects.
 - Add descriptive statistics and text analysis of each person's profile.
 
+## How this repo was made
+The code is unchanged from 2019. I wrote this README together with Claude in 2026.
+
 ---
 <sub>Built by <b>Shane Lester</b>, data analytics director building AI products for pricing, billing and data quality. <a href="https://www.linkedin.com/in/shane-l">LinkedIn</a> · <a href="https://github.com/Shane-Lester100">GitHub</a></sub>
 
