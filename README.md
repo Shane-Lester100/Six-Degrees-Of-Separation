@@ -26,14 +26,35 @@ Most "who should I meet?" questions are really graph questions: who shares my sk
 I built this in March 2019 for the Big Data seminar at Hunter College, taught by Professor Lei Xie, and the code is unchanged since. I updated this README from the original, which is available below, with Claude.
 
 ## Data model
-![Data model](data_model_collaborator.png)
+Neo4j holds the relationships:
 
-| Entity | Stored as | Linked by |
-|---|---|---|
-| User | Node and document | skills, interests, organization, projects |
-| Skill, Interest | Nodes with a 1–10 level on the relationship | users |
-| Organization | Node with a type (university, company or government) | users, and distances to other organizations |
-| Project | Node | users |
+```mermaid
+flowchart LR
+    U["User<br/>user_id: int (key)<br/>first_name: str<br/>last_name: str"]
+    P["Project<br/>project_name: str (key)"]
+    S["Skill<br/>skill_name: str (key)"]
+    O["Organization<br/>organization_name: str (key)"]
+    I["Interest<br/>interest_name: str (key)"]
+    U -->|":works_on<br/>date_created: Date"| P
+    U -->|":is_skilled_at<br/>skill_level: int (1–10)"| S
+    U -->|":in_sector<br/>org_type: G, U or C"| O
+    U -->|":is_interested_in<br/>interest_level: int (1–10)"| I
+    O -->|":distance<br/>miles: int (1–10)"| O
+```
+
+MongoDB holds one document per entity, keyed the same way. The fields below are written at load time and are read-only; anything added afterwards can be updated freely.
+
+| Document | Read-only fields |
+|---|---|
+| User | user_id (key), first_name, last_name |
+| Project | project_name (key) |
+| Skill | skill_name (key) |
+| Interest | interest_name (key) |
+| Organization | organization_name (key), sector (G, U or C) |
+
+G, U and C stand for government, university and company.
+
+<sub>This diagram was originally drawn as a UML diagram ([original image](data_model_collaborator.png)). Claude redrew it in Mermaid with the same content.</sub>
 
 ## How the recommendations work
 - **People to meet** (`-r <user_id>`). Candidates share at least one skill or interest with the user and either work at the same organization or within 10 distance units of it. Each candidate's score is the sum, over shared skills and interests, of the user's weight times the candidate's weight. Example: user 1 weights interest `i1` at 7, and user 2 has `i1` at 10, so user 2 scores 7 × 10 = 70.
