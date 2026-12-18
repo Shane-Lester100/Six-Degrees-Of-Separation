@@ -23,7 +23,7 @@ Most "who should I meet?" questions are really graph questions: who shares my sk
 | **Context** | Built in March 2019 for the Big Data seminar at Hunter College, taught by Professor Lei Xie. The data in `mock-data/` is made up. |
 
 ## How this repo was made
-I built this in March 2019 for the Big Data seminar at Hunter College, taught by Professor Lei Xie, and the code is unchanged since. I wrote this README together with Claude in 2026.
+I built this in March 2019 for the Big Data seminar at Hunter College, taught by Professor Lei Xie, and the code is unchanged since. I updated this README from the original, which is available below, with Claude.
 
 ## Data model
 ![Data model](data_model_collaborator.png)
@@ -80,7 +80,7 @@ how_to_use.md           # full command and data-format guide
 <sub>Built by <b>Shane Lester</b>, data analytics director building AI products for pricing, billing and data quality. <a href="https://www.linkedin.com/in/shane-l">LinkedIn</a> · <a href="https://github.com/Shane-Lester100">GitHub</a></sub>
 
 <details>
-<summary><b>Original README (2019–2020)</b></summary>
+<summary><b>Original README (2019)</b></summary>
 
 # Six Degrees Of Separation
 
